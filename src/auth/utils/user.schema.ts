@@ -1,21 +1,30 @@
-import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { UserRole } from "./user-role.enum";
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { UserRole } from './enums';
 
 @Schema()
 export class User {
-    @Prop()
-    name: string;
+  @Prop()
+  name: string;
 
-    @Prop({ unique: true })
-    email: string;
+  @Prop({ unique: true })
+  email: string;
 
-    @Prop()
-    password: string;
+  @Prop()
+  password: string;
 
-    @Prop({ required: true, enum: UserRole })
-    role: UserRole;
+  @Prop({ type: String, required: true, enum: UserRole })
+  role: UserRole;
 
-    @Prop()
-    outletId?: string;
+  @Prop()
+  outletId?: string;
+
+  @Prop()
+  providerId?: string;
+
+  @Prop()
+  picture?: string;
+
+  @Prop()
+  provider?: string;
 }
-export const UserSchema = SchemaFactory.createForClass(User)
+export const UserSchema = SchemaFactory.createForClass(User);
